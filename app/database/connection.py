@@ -1,8 +1,28 @@
 import os
+from urllib.parse import urlsplit, urlunsplit
 import psycopg2
 from dotenv import load_dotenv
 
-load_dotenv(override=True)
+# Keep values injected by Railway (or another host) authoritative. A local
+# .env file should only fill variables that are not already set.
+load_dotenv()
+
+
+def _normalize_database_url(database_url):
+    """Repair common hosted-Postgres URL mistakes and enforce TLS."""
+    database_url = database_url.strip()
+    parts = urlsplit(database_url)
+
+    # A missing '?' before query options makes them part of the database name,
+    # e.g. /neondbsslmode=require&channel_binding=require.
+    if not parts.query and "sslmode=" in parts.path:
+        path, query = parts.path.split("sslmode=", 1)
+        parts = parts._replace(path=path, query="sslmode=" + query)
+
+    options = [item for item in parts.query.split("&") if item]
+    options = [item for item in options if not item.startswith("sslmode=")]
+    options.append("sslmode=require")
+    return urlunsplit(parts._replace(query="&".join(options)))
 
 def get_connection():
     """
@@ -18,4 +38,4 @@ def get_connection():
         keys = list(os.environ.keys())
         raise RuntimeError(f"DATABASE_URL is not set! Available keys: {keys}")
 
-    return psycopg2.connect(database_url)
+    return psycopg2.connect(_normalize_database_url(database_url), sslmode="require")
