@@ -198,6 +198,8 @@
       e.preventDefault();
       const { valid, values } = Validate.form(form, {
         commodity: { required: true, label: 'Commodity' },
+        state: { label: 'State' },
+        district: { label: 'District / City' },
       });
       if (!valid) return;
       if (!String(values.district || '').trim() && !String(values.state || '').trim()) {
