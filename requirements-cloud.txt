@@ -17,6 +17,7 @@ pytesseract
 
 # Speech / translation
 gTTS
+SpeechRecognition
 deep-translator
 groq
 

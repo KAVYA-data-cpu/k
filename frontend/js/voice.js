@@ -14,42 +14,39 @@
   }
 
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let webSpeechRec = null;
+  let webSpeechCtrl = null;
 
   async function start() {
     capturedText = null;
-    if (SpeechRecognition) {
-      try {
-        webSpeechRec = new SpeechRecognition();
-        webSpeechRec.continuous = false;
-        webSpeechRec.interimResults = false;
-        webSpeechRec.lang = 'en-US';
-
-        webSpeechRec.onresult = (e) => {
-          capturedText = e.results[0][0].transcript;
-          renderTranscript(capturedText);
-        };
-
-        webSpeechRec.onerror = () => {
+    if (SpeechRecognition && window.SaaVoiceAgent?.captureSpeechWithGap) {
+      recording = true;
+      startUI();
+      setStatus('Listening… speak all your details, auto-stops after 2.6s pause.');
+      webSpeechCtrl = SaaVoiceAgent.captureSpeechWithGap({
+        gapMs: 2600,
+        onPartial: (txt) => {
+          capturedText = txt;
+          const panel = $('#transcriptPanel');
+          if (panel) panel.innerHTML = `<div class="card card--glass" style="text-align:left"><p class="small muted" style="margin:0 0 4px">Listening…</p><p style="margin:0;font-weight:600">${esc(txt)}</p></div>`;
+        },
+        onFinal: (txt) => {
+          capturedText = txt;
+          renderTranscript(txt);
+        },
+        onError: () => {
           startFallbackRecorder();
-        };
-
-        webSpeechRec.onend = () => {
+        },
+        onEnd: (txt) => {
           stopUI();
-          if (capturedText) {
+          webSpeechCtrl = null;
+          if (txt || capturedText) {
             setStatus('Transcription complete. Tap the microphone to record again.');
           } else {
             setStatus('Tap the microphone to start recording.');
           }
-        };
-
-        webSpeechRec.start();
-        recording = true;
-        startUI();
-        return;
-      } catch {
-        // Fallback to MediaRecorder
-      }
+        },
+      });
+      return;
     }
     await startFallbackRecorder();
   }
@@ -97,8 +94,8 @@
   }
 
   function stop() {
-    if (webSpeechRec && recording) {
-      try { webSpeechRec.stop(); } catch {}
+    if (webSpeechCtrl && recording) {
+      try { webSpeechCtrl.stop(); } catch {}
     }
     if (recorder && recording) {
       try { recorder.stop(); } catch {}
@@ -116,12 +113,19 @@
       <p style="margin:0;font-size:1rem;font-weight:600">${esc(String(text))}</p>
       <div class="row wrap actions mt-1">
         <button class="btn btn--primary btn--sm" id="useTranscript"><span class="mi">volume_up</span>Read it back</button>
+        <button class="btn btn--ghost btn--sm" id="runVoiceCmd"><span class="mi">bolt</span>Auto-execute command</button>
       </div></div>`;
     $('#useTranscript').onclick = () => {
       const textNode = $('#speakText');
       if (textNode) {
         textNode.value = text;
         $('#speakForm')?.requestSubmit();
+      }
+    };
+    $('#runVoiceCmd').onclick = () => {
+      if (window.SaaVoiceAgent?.handleCommand) {
+        SaaVoiceAgent.openHud();
+        SaaVoiceAgent.handleCommand(text);
       }
     };
     setStatus('Transcription complete. Tap the microphone to record again.');
@@ -145,13 +149,15 @@
 
   function speakClientSide(text) {
     const panel = $('#audioPanel');
+    const activeLang = window.SaaI18n ? SaaI18n.getLang() : (localStorage.getItem('saa.lang') || 'en');
+    const speechLoc = window.SaaI18n ? SaaI18n.getSpeechLocale(activeLang) : 'en-US';
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const clean = text.replace(/<[^>]+>/g, '').replace(/[\*#_`]/g, '').trim();
       const utt = new SpeechSynthesisUtterance(clean);
       utt.rate = 1.0;
       utt.pitch = 1.0;
-      utt.lang = 'en-US';
+      utt.lang = speechLoc;
       window.speechSynthesis.speak(utt);
       if (panel) {
         panel.innerHTML = `<div class="alert info" style="display:flex;align-items:center;gap:8px;">

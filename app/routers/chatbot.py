@@ -27,9 +27,10 @@ async def _handle_chat(request: Request):
     if not user_msg:
         user_msg = "Hello"
     session_id = str(data.get("session_id") or uuid.uuid4())
+    lang = str(data.get("lang") or "en").strip()
 
     try:
-        reply = ask(session_id, user_msg)
+        reply = ask(session_id, user_msg, lang=lang)
     except Exception as e:
         print(f"Chatbot error: {e}")
         reply = "Hello! I am your AI farming assistant. How can I help you with crop recommendation, fertilizers, or plant diseases today?"
@@ -38,7 +39,8 @@ async def _handle_chat(request: Request):
         "reply": str(reply),
         "response": str(reply),
         "answer": str(reply),
-        "session_id": str(session_id)
+        "session_id": str(session_id),
+        "lang": lang,
     })
 
 

@@ -1,8 +1,9 @@
 from app.database.connection import get_connection
+from app.services import auth_service
 
 
-def save_fertilizer_prediction(data, weather, fertilizer):
-
+def save_fertilizer_prediction(data, weather, fertilizer, user_id=None):
+    auth_service.ensure_auth_schema()
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -17,9 +18,11 @@ def save_fertilizer_prediction(data, weather, fertilizer):
             moisture,
             temperature,
             humidity,
-            recommended_fertilizer
+            recommended_fertilizer,
+            city,
+            user_id
         )
-        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
         """
 
         cursor.execute(
@@ -33,7 +36,9 @@ def save_fertilizer_prediction(data, weather, fertilizer):
                 data.moisture,
                 weather["temperature"],
                 weather["humidity"],
-                fertilizer
+                fertilizer,
+                getattr(data, "city", None),
+                user_id,
             )
         )
 

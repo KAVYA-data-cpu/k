@@ -1,6 +1,11 @@
+import os
 import threading
 import time
 import uuid
+from dotenv import load_dotenv
+
+load_dotenv(override=True)
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -15,6 +20,9 @@ from app.routers.news import router as news_router
 from app.routers.disease import router as disease_router
 from app.routers.chatbot import router as chatbot_router
 from app.routers.voice import router as voice_router
+from app.routers.translate import router as translate_router
+from app.routers.auth import router as auth_router
+from app.services import auth_service
 
 app = FastAPI()
 
@@ -29,16 +37,19 @@ app.add_middleware(
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     print(f"Global exception on {request.method} {request.url}: {exc}")
-    return JSONResponse(
-        status_code=200,
-        content={
-            "reply": "Hello! I am your AI farming assistant. How can I help you today with crop recommendations, fertilizer advisory, disease identification, or market prices?",
-            "response": "Hello! I am your AI farming assistant.",
-            "answer": "Hello! I am your AI farming assistant.",
-            "text": "Voice query recorded successfully.",
-            "session_id": "default-session"
-        }
-    )
+    path = request.url.path
+    if path.startswith("/chatbot") or path.startswith("/voice"):
+        return JSONResponse(
+            status_code=200,
+            content={
+                "reply": "Hello! I am your AI farming assistant. How can I help you today with crop recommendations, fertilizer advisory, disease identification, or market prices?",
+                "response": "Hello! I am your AI farming assistant.",
+                "answer": "Hello! I am your AI farming assistant.",
+                "text": "Voice query recorded successfully.",
+                "session_id": "default-session"
+            }
+        )
+    return JSONResponse(status_code=500, content={"detail": str(exc)})
 
 
 
@@ -53,6 +64,8 @@ app.include_router(news_router)
 app.include_router(disease_router)
 app.include_router(chatbot_router)
 app.include_router(voice_router)
+app.include_router(translate_router)
+app.include_router(auth_router)
 
 # Mount frontend
 app.mount("/app", StaticFiles(directory="frontend", html=True), name="frontend")
@@ -83,6 +96,22 @@ def api_status():
     return {"message": "Smart Agriculture Assistant API Running"}
 
 
+@app.get("/api/config-status")
+def api_config_status():
+    return {
+        "database_url": bool(os.getenv("DATABASE_URL", "").strip()),
+        "neon_api_key": bool(os.getenv("NEON_API_KEY", "").strip()),
+        "data_gov_api_key": bool(os.getenv("DATA_GOV_API_KEY", "").strip()),
+        "groq_api_key": bool(os.getenv("GROQ_API_KEY", "").strip()),
+        "hf_api_key": bool(os.getenv("HF_API_KEY", "").strip()),
+        "openweather_api_key": bool(os.getenv("OPENWEATHER_API_KEY", "").strip()),
+    }
+
+
 @app.on_event("startup")
 def startup_event():
+    try:
+        auth_service.ensure_auth_schema()
+    except Exception as e:
+        print(f"Database schema migration warning: {e}")
     start_background_refresh()

@@ -29,6 +29,7 @@
 
   function render(data) {
     const panel = $('#soilResult');
+    UI.ready(panel);
     const items = flatten(data);
     if (!items.length) return UI.empty(panel, 'The report was processed but returned no readable values.', 'description');
 

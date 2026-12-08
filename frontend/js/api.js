@@ -15,19 +15,20 @@
 function _detectDefaultBase() {
   const origin = window.location.origin;
   const host   = window.location.hostname;
-  // If we're being served FROM the FastAPI server itself (Render / any real host),
-  // the backend IS the same origin — no need to configure anything.
+  const port   = window.location.port;
+  const staticDevPorts = new Set(['5500', '5501', '5502', '3000', '5173', '4173', '8081']);
+  // If we're being served FROM the FastAPI server itself (same origin),
+  // use window.location.origin directly so any port (8000, 8001, 7860, cloud) works automatically.
   if (
     origin !== 'null' &&                       // not file://
-    host !== 'localhost' &&
-    host !== '127.0.0.1' &&
+    !staticDevPorts.has(port) &&               // not a separate static dev server
     !host.endsWith('.loca.lt') &&              // not a localtunnel dev URL
     !host.endsWith('.ngrok.io') &&             // not ngrok
     !host.endsWith('.ngrok-free.app')
   ) {
-    return origin;   // ← production: same server serves API + frontend
+    return origin;   // ← same server serves API + frontend
   }
-  return 'http://localhost:8000';              // ← local dev default
+  return 'http://localhost:8000';              // ← local static dev default
 }
 const DEFAULT_API_BASE = _detectDefaultBase();
 
@@ -70,13 +71,43 @@ const API = (() => {
     return res.text();
   }
 
+  const AUTH_TOKEN_KEY = 'saa.authToken';
+  const AUTH_USER_KEY  = 'saa.authUser';
+
+  function getAuthToken() {
+    return localStorage.getItem(AUTH_TOKEN_KEY) || '';
+  }
+
+  function getCachedUser() {
+    try {
+      const raw = localStorage.getItem(AUTH_USER_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function setAuthSession(token, user) {
+    if (token) localStorage.setItem(AUTH_TOKEN_KEY, token);
+    if (user) localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+  }
+
+  function clearAuthSession() {
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(AUTH_USER_KEY);
+  }
+
   /** Core request helper — all traffic goes through here. */
   async function request(path, { method = 'GET', body, params, headers = {}, signal, timeout = 60000 } = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     if (signal) signal.addEventListener('abort', () => controller.abort());
 
-    const opts = { method, headers: { Accept: 'application/json', ...headers }, signal: controller.signal };
+    const authHeaders = {};
+    const token = getAuthToken();
+    if (token) authHeaders.Authorization = `Bearer ${token}`;
+
+    const opts = { method, headers: { Accept: 'application/json', ...authHeaders, ...headers }, signal: controller.signal };
 
     if (body instanceof FormData) {
       opts.body = body; // browser sets the multipart boundary
@@ -111,6 +142,14 @@ const API = (() => {
 
   return {
     ApiError, getBase, setBase, url, request,
+    getAuthToken, getCachedUser, setAuthSession, clearAuthSession,
+
+    /* ---------------- Auth & Farmer Profile ---------------- */
+    register: (payload) => request('/auth/register', { method: 'POST', body: payload }),
+    login: (payload) => request('/auth/login', { method: 'POST', body: payload }),
+    me: () => request('/auth/me'),
+    updateProfile: (payload) => request('/auth/profile', { method: 'PUT', body: payload }),
+    logout: () => request('/auth/logout', { method: 'POST' }),
 
     /* ---------------- Crop recommendation ---------------- */
     predictCrop: (payload) => request('/predict', { method: 'POST', body: payload }),
@@ -128,10 +167,11 @@ const API = (() => {
     },
 
     /* ---------------- Plant disease ---------------- */
-    detectDisease: (file) => {
+    detectDisease: (file, lang) => {
+      const activeLang = lang || localStorage.getItem('saa.lang') || 'en';
       const fd = new FormData();
       fd.append('file', file);
-      return request('/disease/detect', { method: 'POST', body: fd, timeout: 120000 });
+      return request('/disease/detect', { method: 'POST', body: fd, params: { lang: activeLang }, timeout: 120000 });
     },
 
     /* ---------------- Market intelligence ---------------- */
@@ -165,17 +205,34 @@ const API = (() => {
     newsDashboard: () => request('/news/dashboard'),
 
     /* ---------------- Chatbot ---------------- */
-    askChatbot: (payload) => request('/chatbot/ask', { method: 'POST', body: payload }),
+    askChatbot: (payload) => {
+      const activeLang = localStorage.getItem('saa.lang') || 'en';
+      const body = typeof payload === 'object' && payload !== null
+        ? { lang: activeLang, ...payload }
+        : { message: String(payload || ''), lang: activeLang };
+      return request('/chatbot/ask', { method: 'POST', body });
+    },
     chatSessions: () => request('/chatbot/sessions'),
     chatSession: (id) => request(`/chatbot/sessions/${encodeURIComponent(id)}`),
 
     /* ---------------- Voice ---------------- */
-    transcribe: (blob, filename = 'recording.webm') => {
+    transcribe: (blob, filename = 'recording.webm', lang) => {
+      const activeLang = lang || localStorage.getItem('saa.speechLocale') || localStorage.getItem('saa.lang') || 'en';
       const fd = new FormData();
       fd.append('file', blob, filename);
+      fd.append('lang', activeLang);
       return request('/voice/transcribe', { method: 'POST', body: fd, timeout: 120000 });
     },
-    speak: (text, extra = {}) => request('/voice/speak', { method: 'POST', body: { text, ...extra } }),
+    speak: (text, extra = {}) => {
+      const activeLang = localStorage.getItem('saa.lang') || 'en';
+      return request('/voice/speak', { method: 'POST', body: { text, lang: activeLang, ...extra } });
+    },
+    voiceIntent: (payload) => request('/voice/intent', { method: 'POST', body: payload }),
+
+    /* ---------------- Translation & Config ---------------- */
+    languages: () => request('/translate/languages'),
+    translate: (payload) => request('/translate', { method: 'POST', body: payload }),
+    configStatus: () => request('/api/config-status'),
   };
 })();
 

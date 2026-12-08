@@ -106,14 +106,16 @@ def get_chat_response(messages: list[dict]) -> str:
     try:
         client = _get_client()
         if client:
-            for model_name in ["llama-3.3-70b-versatile", "llama3-8b-8192", "mixtral-8x7b-32768"]:
+            for model_name in ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"]:
                 try:
                     response = client.chat.completions.create(
                         model=model_name,
                         messages=messages,
-                        max_tokens=400,
+                        max_tokens=550,
                     )
-                    return response.choices[0].message.content
+                    content = response.choices[0].message.content
+                    if content and content.strip():
+                        return content
                 except Exception:
                     continue
     except Exception as e:

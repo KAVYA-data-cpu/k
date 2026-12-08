@@ -1,16 +1,18 @@
-from fastapi import APIRouter
+from typing import Optional
+from fastapi import APIRouter, Depends
 
 from app.schemas.crop_schema import CropInput
 from app.services.predictor import predict_crop
 from app.services.database_service import save_prediction
 from app.services.history_service import get_history
 from app.services.weather_service import get_weather
+from app.services import auth_service
 
 router = APIRouter()
 
 
 @router.post("/predict")
-def predict(data: CropInput):
+def predict(data: CropInput, user: Optional[dict] = Depends(auth_service.get_optional_user)):
 
     # Predict the crop (doesn't depend on weather)
     crop = predict_crop(data)
@@ -22,11 +24,9 @@ def predict(data: CropInput):
     except Exception as e:
         weather = {"error": str(e)}
 
-    # Save prediction into PostgreSQL (now always runs,
-    # even if the weather lookup failed)
-    save_prediction(data, crop)
+    # Save prediction into PostgreSQL scoped to logged-in farmer if authenticated
+    save_prediction(data, crop, user_id=user["id"] if user else None)
 
-    # Return response
     return {
         "recommended_crop": crop,
         "weather": weather,
@@ -35,6 +35,5 @@ def predict(data: CropInput):
 
 
 @router.get("/history")
-def history():
-
-    return get_history()
+def history(user: Optional[dict] = Depends(auth_service.get_optional_user)):
+    return get_history(user_id=user["id"] if user else None)

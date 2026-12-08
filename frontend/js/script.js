@@ -39,8 +39,9 @@ const asList = (data, keys = []) => {
 
 const NAV = [
   { group: 'Overview', items: [
-      { href: 'index.html', icon: 'dashboard', label: 'Home Dashboard' },
-      { href: 'demo.html',  icon: 'smart_display', label: '🎬 3-Min Demo Video' }
+      { href: 'index.html',        icon: 'dashboard',     label: 'Home Dashboard' },
+      { href: 'presentation.html', icon: 'view_in_ar',    label: '3D Presentation' },
+      { href: 'demo.html',         icon: 'smart_display', label: '3-Min Demo Video' }
     ]
   },
   {
@@ -63,8 +64,9 @@ const NAV = [
   {
     group: 'Assistants',
     items: [
-      { href: 'pages/chatbot.html', icon: 'forum',      label: 'AI Chatbot' },
-      { href: 'pages/voice.html',   icon: 'graphic_eq', label: 'Voice Assistant' },
+      { href: 'pages/chatbot.html', icon: 'forum',          label: 'AI Chatbot' },
+      { href: 'pages/voice.html',   icon: 'graphic_eq',     label: 'Voice Assistant' },
+      { href: 'pages/login.html',   icon: 'account_circle', label: 'Farmer Account' },
     ],
   },
 ];
@@ -220,6 +222,10 @@ function buildNavbar() {
   const host = $('[data-shell="navbar"]');
   if (!host) return;
   host.className = 'navbar';
+  const user = window.API?.getCachedUser?.();
+  const authLabel = user?.full_name ? esc(user.full_name.split(' ')[0]) : 'Farmer Login';
+  const authIcon = user ? 'account_circle' : 'login';
+
   host.innerHTML = `
     <button class="icon-btn hamburger" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
       <span class="mi" aria-hidden="true">menu</span>
@@ -230,6 +236,10 @@ function buildNavbar() {
     </a>
     <div class="navbar__spacer"></div>
     <div class="navbar__actions">
+      <a class="btn btn--ghost btn--sm" id="authNavBtn" href="${link('pages/login.html')}" title="${user ? 'Manage Farmer Profile' : 'Sign in or register'}">
+        <span class="mi" aria-hidden="true">${authIcon}</span>
+        <span class="label-text">${authLabel}</span>
+      </a>
       <button class="icon-btn" id="apiSettings" aria-label="Configure backend URL" title="Backend URL">
         <span class="mi" aria-hidden="true">settings_ethernet</span>
       </button>
@@ -320,7 +330,9 @@ function buildFooter() {
         <a href="${link('pages/history.html')}">Prediction History</a></div>
       <div><h4>Assistants</h4>
         <a href="${link('pages/chatbot.html')}">AI Chatbot</a>
-        <a href="${link('pages/voice.html')}">Voice Assistant</a></div>
+        <a href="${link('pages/voice.html')}">Voice Assistant</a>
+        <a href="${link('pages/login.html')}">Farmer Account</a>
+        <a href="${link('presentation.html')}">3D Presentation</a></div>
     </div>
     <div class="footer__bottom">
       <span>© ${new Date().getFullYear()} Smart Agriculture Assistant. All rights reserved.</span>
@@ -397,8 +409,13 @@ function buildChatWidget() {
   function playVoiceover(rawText, btn) {
     const clean = String(rawText || '').replace(/<[^>]+>/g, '').replace(/[\*#_`]/g, '').trim();
     if (!clean) return;
+    const activeLang = window.SaaI18n ? SaaI18n.getLang() : (localStorage.getItem('saa.lang') || 'en');
+    const speechLoc = window.SaaI18n ? SaaI18n.getSpeechLocale(activeLang) : 'en-US';
+    const shortLang = activeLang.split('-')[0].toLowerCase();
+    const hasNativeVoice = 'speechSynthesis' in window &&
+      ((window.speechSynthesis.getVoices() || []).some((v) => v.lang.toLowerCase().startsWith(shortLang)) || shortLang === 'en');
 
-    if ('speechSynthesis' in window) {
+    if (hasNativeVoice) {
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
         if (btn) btn.innerHTML = '<span class="mi" style="font-size:14px">volume_up</span> Listen';
@@ -408,7 +425,7 @@ function buildChatWidget() {
       const utt = new SpeechSynthesisUtterance(clean);
       utt.rate = 1.0;
       utt.pitch = 1.0;
-      utt.lang = 'en-US';
+      utt.lang = speechLoc;
 
       if (btn) {
         btn.innerHTML = '<span class="mi" style="font-size:14px">volume_off</span> Stop';
@@ -420,7 +437,7 @@ function buildChatWidget() {
       return;
     }
 
-    API.speak(clean).then((res) => {
+    API.speak(clean, { lang: activeLang }).then((res) => {
       let src = res instanceof Blob ? URL.createObjectURL(res) : null;
       if (src) {
         const audio = new Audio(src);
@@ -460,13 +477,38 @@ function buildChatWidget() {
   if (widgetMic && widgetInput) {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRec) {
-      let rec = null;
+      let sessionCtrl = null;
       let listening = false;
       widgetMic.onclick = () => {
-        if (listening && rec) { try { rec.stop(); } catch {} return; }
+        if (listening && sessionCtrl) { sessionCtrl.stop(); return; }
+        if (window.SaaVoiceAgent?.captureSpeechWithGap) {
+          sessionCtrl = SaaVoiceAgent.captureSpeechWithGap({
+            gapMs: 2600,
+            onStart: () => {
+              listening = true;
+              widgetMic.style.color = '#ef4444';
+              widgetMic.querySelector('.mi').textContent = 'mic_off';
+              Toast.info('Listening… speak all details, auto-stops after pause.');
+            },
+            onPartial: (txt) => { widgetInput.value = txt; },
+            onFinal: (txt) => {
+              widgetInput.value = txt;
+              Toast.success('Captured full voice message.');
+              if (txt) $('#chatForm')?.requestSubmit();
+            },
+            onError: () => { Toast.error('Could not capture voice.'); },
+            onEnd: () => {
+              listening = false;
+              sessionCtrl = null;
+              widgetMic.style.color = '';
+              widgetMic.querySelector('.mi').textContent = 'mic';
+            },
+          });
+          return;
+        }
         try {
-          rec = new SpeechRec();
-          rec.lang = 'en-US';
+          const rec = new SpeechRec();
+          rec.lang = window.SaaI18n ? SaaI18n.getSpeechLocale() : 'en-US';
           rec.onstart = () => {
             listening = true;
             widgetMic.style.color = '#ef4444';
@@ -482,6 +524,7 @@ function buildChatWidget() {
             widgetMic.style.color = '';
             widgetMic.querySelector('.mi').textContent = 'mic';
           };
+          sessionCtrl = { stop: () => { try { rec.stop(); } catch {} } };
           rec.start();
         } catch {}
       };
@@ -705,12 +748,51 @@ function initSectionLabels() {
   });
 }
 
+/* ------------------------------------------------------ Farmer profile defaults */
+function autofillFarmerDefaults(user) {
+  if (!user) return;
+  const setIfEmpty = (sel, val) => {
+    const node = $(sel);
+    if (node && !String(node.value || '').trim() && val) node.value = val;
+  };
+  setIfEmpty('#city', user.farm_city);
+  setIfEmpty('#district', user.farm_city);
+  setIfEmpty('#state', user.farm_state);
+  setIfEmpty('#soil_type', user.soil_type);
+  setIfEmpty('#crop_type', user.preferred_crop);
+  setIfEmpty('#commodity', user.preferred_crop);
+}
+
+async function syncAuthSession() {
+  if (!window.API?.getAuthToken?.()) return;
+  try {
+    const res = await API.me();
+    if (res?.user) {
+      API.setAuthSession(API.getAuthToken(), res.user);
+      const btn = $('#authNavBtn');
+      if (btn) {
+        btn.innerHTML = `<span class="mi" aria-hidden="true">account_circle</span><span class="label-text">${esc(res.user.full_name.split(' ')[0])}</span>`;
+        btn.title = `${res.user.full_name}${res.user.farm_city ? ' · ' + res.user.farm_city : ''}`;
+      }
+      autofillFarmerDefaults(res.user);
+    }
+  } catch (err) {
+    if (err?.status === 401) {
+      API.clearAuthSession();
+      const btn = $('#authNavBtn');
+      if (btn) btn.innerHTML = `<span class="mi" aria-hidden="true">login</span><span class="label-text">Farmer Login</span>`;
+    }
+  }
+}
+
 /* ------------------------------------------------------------- bootstrap */
 document.addEventListener('DOMContentLoaded', () => {
   Theme.apply(Theme.get());
   buildNavbar();
   buildSidebar();
   buildFooter();
+  autofillFarmerDefaults(window.API?.getCachedUser?.());
+  syncAuthSession();
 
   if (!$('#scrim')) {
     const scrim = el('div', { class: 'scrim', id: 'scrim' });

@@ -1,0 +1,88 @@
+[0] INTERNSHIP REPORT
+[1] on
+[2] "CardQR – Smart Digital Business Card & QR Platform"
+[3] Submitted in partial fulfillment of the requirements for the award of the degree of
+[4] BACHELOR OF TECHNOLOGY
+[5] in
+[6] COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)
+[7] Submitted By
+[8] Y. Jasmitha  –  24691A3295
+[10] MADANAPALLE INSTITUTE OF TECHNOLOGY & SCIENCE
+[11] (UGC – AUTONOMOUS)
+[12] (Affiliated to JNTUA)
+[13] (Accredited by NBA, Approved by AICTE, New Delhi)
+[14] An ISO 21001:2018 Certified Institution
+[15] P.B. No: 14, Angallu, Madanapalle – 517325
+[16] 2025 – 2026
+[18] BONAFIDE CERTIFICATE
+[19] This is to certify that the internship work entitled "CardQR – Smart Digital Business Card & QR Platform" is a bonafide 
+[20] This report is a record of the internship work carried out by the candidate under my/our supervision and has not been su
+[21] Internship Coordinator	Head of the Department
+[22] Mr. N. Bhargav Krishna	Dr. S. Kusuma
+[23] Assistant Professor	Assistant Professor & Head
+[24] Department of CSE – Data Science	Department of CSE – Data Science
+[26] INTERNSHIP COMPLETION CERTIFICATE
+[29] DECLARATION
+[30] I hereby declare that the results embodied in this internship "CardQR – Smart Digital Business Card & QR Platform" by me
+[31] Place: Madanapalle	Name   : Y. Jasmitha
+[32] Date: 02/08/2026	Roll No.: 24691A3295
+[33] 	Department of CSE (DS)
+[34] 	Madanapalle Institute of Technology & Science
+[35] 	Madanapalle.
+[37] ACKNOWLEDGEMENT
+[38] I sincerely thank the Management of Madanapalle Institute of Technology & Science for providing excellent infrastructure
+[39] I sincerely thank Dr. P. Ramanathan, Principal, for guiding and providing facilities for completing my internship at Mad
+[40] I express my gratitude to Dr. S. Kusuma, Assistant Professor and Head, Department of CSE (Data Science), for her continu
+[41] I express my sincere thanks to the Internship Coordinator, Mr. N. Bhargav Krishna, Assistant Professor, Department of CS
+[42] I am thankful to my mentor, Ms. Swetha, and the rest of the team at SystemTron for giving me the opportunity to work on 
+[43] I also wish to place on record my gratefulness to the other faculty members of the CSE (Data Science) Department, my fri
+[44] Y. Jasmitha
+[45] 24691A3295
+[47] ABSTRACT
+[48] Traditional paper business cards, while still common in professional settings, suffer from several practical limitations
+[49] This report describes the design and development of "CardQR – Smart Digital Business Card & QR Platform", a web-based pl
+[50] The platform was built using React.js and TypeScript on the front end, styled with Tailwind CSS, with Node.js and Expres
+[51] During the internship period at SystemTron, practical experience was gained in front-end and back-end web development, r
+[52] Keywords: Digital Business Card, QR Code, React.js, Node.js, Web Development, Cloud Database, Responsive Design.
+[54] TABLE OF CONTENTS
+[55] (Right-click this section in Word and choose "Update Field" to refresh page numbers.)
+[57] LIST OF FIGURES
+[58] Figure 1: System Architecture Diagram	
+[59] Figure 2: Process Flowchart of CardQR Platform	
+[60] Figure 3: Use Case Diagram	
+[61] Figure 4: Class Diagram	
+[62] Figure 5: Sequence Diagram	
+[63] Figure 6: Home Page of CardQR Web Application	
+[64] Figure 7: QR Code and Quick Actions Page (Mobile View)	
+[65] Figure 8: Social Links Section – Create Card Page (Mobile View)	
+[66] LIST OF TABLES
+[67] Table 1: Comparison of Existing System vs Proposed System	
+[68] Table 2: Literature Survey Summary	
+[69] Table 3: Technology Stack Used	
+[70] Table 4: Hardware Requirements	
+[71] Table 5: Software Requirements	
+[72] Table 6: Users Table – Database Design	
+[73] Table 7: Profile Table – Database Design	
+[74] Table 8: Social Links Table – Database Design	
+[75] Table 9: QR Codes Table – Database Design	
+[76] Table 10: Analytics Table – Database Design	
+[77] Table 11: Module Description Summary	
+[78] Table 12: Test Cases and Results	
+[80] CHAPTER 1
+[81] INTRODUCTION
+[82] Web development is one of the fastest-growing fields in Information Technology and plays a vital role in today's digital
+[83] With the rapid advancement of technology, almost every organisation has shifted towards digital platforms to improve com
+[84] Networking is an essential part of professional life, and the business card has traditionally been the simplest way to e
+[85] This report documents the complete process followed to design, build, and test the platform — from studying the limitati
+[87] CHAPTER 2
+[88] PROBLEM STATEMENT
+[89] Traditional paper business cards are still widely used for sharing professional contact information. However, they have 
+[90] Limited information capacity – only a small amount of text fits on a printed card.
+[91] Difficulty updating contact details – any change requires reprinting the entire card.
+[92] Risk of being lost, damaged, or forgotten at home.
+[93] Manual data entry – the recipient must type the details into their phone by hand.
+[94] No way to track who viewed or used the card, or how often.
+[95] Environmental cost of printing large quantities of cards, most of which are discarded.
+[96] These issues make networking inefficient and often result in outdated or inaccessible contact information. There is a cl
+[98] CHAPTER 3
+[99] OBJECTIVES

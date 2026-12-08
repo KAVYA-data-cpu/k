@@ -26,6 +26,7 @@
 
   function render(data) {
     const panel = $('#cropResult');
+    UI.ready(panel);
     const crop = pick(data, ['crop', 'recommended_crop', 'prediction', 'result', 'label'], 'Unknown');
     let confidence = pick(data, ['confidence', 'probability', 'accuracy', 'score']);
     if (confidence !== undefined) {

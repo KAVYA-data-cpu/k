@@ -14,9 +14,15 @@ venv_new/
 .venv/
 env/
 
+uploads/
+*.mp4
+*.avi
 *.log
 *.tmp
 *.temp
+create_presentation.py
+render_demo_video.py
+docx_*.txt
 
 .DS_Store
 Thumbs.db

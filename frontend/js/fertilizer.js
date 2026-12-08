@@ -14,6 +14,7 @@
 
   function render(data) {
     const panel = $('#fertResult');
+    UI.ready(panel);
     const name = pick(data, ['fertilizer', 'recommended_fertilizer', 'prediction', 'result', 'label'], 'Unknown');
     const dosage = pick(data, ['dosage', 'quantity', 'application_rate', 'rate']);
     const advice = pick(data, ['advice', 'description', 'note', 'recommendation']);

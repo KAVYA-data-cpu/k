@@ -33,8 +33,13 @@
   function playVoiceover(rawText, btn) {
     const clean = String(rawText || '').replace(/<[^>]+>/g, '').replace(/[\*#_`]/g, '').trim();
     if (!clean) return;
+    const activeLang = window.SaaI18n ? SaaI18n.getLang() : (localStorage.getItem('saa.lang') || 'en');
+    const speechLoc = window.SaaI18n ? SaaI18n.getSpeechLocale(activeLang) : 'en-US';
+    const shortLang = activeLang.split('-')[0].toLowerCase();
+    const hasNativeVoice = 'speechSynthesis' in window &&
+      ((window.speechSynthesis.getVoices() || []).some((v) => v.lang.toLowerCase().startsWith(shortLang)) || shortLang === 'en');
 
-    if ('speechSynthesis' in window) {
+    if (hasNativeVoice) {
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
         if (btn) btn.innerHTML = '<span class="mi" style="font-size:15px">volume_up</span> Listen';
@@ -44,7 +49,7 @@
       const utt = new SpeechSynthesisUtterance(clean);
       utt.rate = 1.0;
       utt.pitch = 1.0;
-      utt.lang = 'en-US';
+      utt.lang = speechLoc;
 
       if (btn) {
         btn.innerHTML = '<span class="mi" style="font-size:15px">volume_off</span> Stop';
@@ -57,8 +62,8 @@
       return;
     }
 
-    // Fallback to backend TTS endpoint
-    API.speak(clean).then((res) => {
+    // Fallback to backend TTS endpoint for all regional/world languages
+    API.speak(clean, { lang: activeLang }).then((res) => {
       let src = res instanceof Blob ? URL.createObjectURL(res) : null;
       if (src) {
         const audio = new Audio(src);
@@ -153,19 +158,44 @@
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) return;
 
-    let rec = null;
+    let sessionCtrl = null;
     let isListening = false;
 
     micBtn.onclick = () => {
-      if (isListening && rec) {
-        try { rec.stop(); } catch {}
+      if (isListening && sessionCtrl) {
+        sessionCtrl.stop();
+        return;
+      }
+      if (window.SaaVoiceAgent?.captureSpeechWithGap) {
+        sessionCtrl = SaaVoiceAgent.captureSpeechWithGap({
+          gapMs: 2600,
+          onStart: () => {
+            isListening = true;
+            micBtn.style.color = '#ef4444';
+            micBtn.querySelector('.mi').textContent = 'mic_off';
+            Toast.info('Listening… speak your full question, auto-submits after pause.');
+          },
+          onPartial: (txt) => { inputNode.value = txt; },
+          onFinal: (txt) => {
+            inputNode.value = txt;
+            Toast.success('Voice transcribed cleanly.');
+            if (txt) $('#pageChatForm')?.requestSubmit();
+          },
+          onError: () => { Toast.error('Could not capture voice. Try typing instead.'); },
+          onEnd: () => {
+            isListening = false;
+            sessionCtrl = null;
+            micBtn.style.color = '';
+            micBtn.querySelector('.mi').textContent = 'mic';
+          },
+        });
         return;
       }
       try {
-        rec = new SpeechRec();
+        const rec = new SpeechRec();
         rec.continuous = false;
         rec.interimResults = false;
-        rec.lang = 'en-US';
+        rec.lang = window.SaaI18n ? SaaI18n.getSpeechLocale() : 'en-US';
 
         rec.onstart = () => {
           isListening = true;
@@ -192,6 +222,7 @@
           micBtn.querySelector('.mi').textContent = 'mic';
         };
 
+        sessionCtrl = { stop: () => { try { rec.stop(); } catch {} } };
         rec.start();
       } catch (err) {
         Toast.error('Voice input initialization failed.');

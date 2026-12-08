@@ -1,0 +1,564 @@
+Paragraph [0] (Style: Normal):
+Internship Report
+
+Paragraph [1] (Style: Normal):
+on
+
+Paragraph [2] (Style: Normal):
+TITLE
+
+Paragraph [3] (Style: Normal):
+JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY ANANTAPUR
+
+Paragraph [4] (Style: Normal):
+
+
+Paragraph [5] (Style: Normal):
+In Partial Fulfillment of the Requirements for the Award of the degree of
+
+Paragraph [6] (Style: Normal):
+
+
+Paragraph [7] (Style: Normal):
+BACHELOR OF TECHNOLOGY
+
+Paragraph [8] (Style: Normal):
+In
+
+Paragraph [9] (Style: Normal):
+COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)
+
+Paragraph [10] (Style: Normal):
+Submitted By
+
+Paragraph [11] (Style: Normal):
+Student name	-	(Roll no)
+
+Paragraph [12] (Style: Normal):
+
+
+Paragraph [13] (Style: Normal):
+
+
+Paragraph [14] (Style: Normal):
+
+
+Paragraph [15] (Style: Normal):
+
+
+Paragraph [16] (Style: Normal):
+
+
+Paragraph [17] (Style: Normal):
+MADANAPALLE INSTITUTE OF TECHNOLOGY &         SCIENCE
+
+Paragraph [18] (Style: Normal):
+(UGC – AUTONOMOUS)
+
+Paragraph [19] (Style: Normal):
+(Affiliated to JNTUA)
+
+Paragraph [20] (Style: Normal):
+(Accredited by NBA, Approved by AICTE, New Delhi)
+
+Paragraph [21] (Style: Normal):
+     AN ISO 21001:2018 Certified Institution
+
+Paragraph [22] (Style: Normal):
+P. B. No: 14, Angallu, Madanapalle – 517325
+
+Paragraph [23] (Style: Normal):
+2026 - 2027
+
+Paragraph [24] (Style: Normal):
+	
+
+Paragraph [25] (Style: Normal):
+2009-2013
+
+Paragraph [26] (Style: Normal):
+
+
+Paragraph [27] (Style: Normal):
+
+
+Paragraph [28] (Style: Normal):
+DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING
+
+Paragraph [29] (Style: Normal):
+ (DATA SCIENCE)
+
+Paragraph [30] (Style: Normal):
+
+
+Paragraph [31] (Style: Normal):
+BONAFIDE CERTIFICATE
+
+Paragraph [32] (Style: Normal):
+ 
+
+Paragraph [33] (Style: Normal):
+        This is to certify that the internship work entitled “Project Name” is a bonafide work 
+
+Paragraph [34] (Style: Normal):
+        carried out by
+
+Paragraph [35] (Style: Normal):
+
+
+Paragraph [36] (Style: Normal):
+Student name			   -	   (Roll no )
+
+Paragraph [37] (Style: Normal):
+ 		
+
+Paragraph [38] (Style: Normal):
+Submitted in partial fulfillment of the requirements for the award of degree Bachelor of Technology in the stream of Computer Science and Engineering (Data Science) in Madanapalle Institute of Technology & Science, Madanapalle, affiliated to Jawaharlal Nehru Technological University Anantapur, Ananthapuramu during the academic year 2025-2026.
+
+Paragraph [39] (Style: Normal):
+
+
+Paragraph [40] (Style: Normal):
+
+
+Paragraph [41] (Style: Normal):
+      Internship Coordinator					   Head of the Department
+
+Paragraph [42] (Style: Normal):
+      Mr. N. Bhargav Krishna,						   Dr. S. Kusuma,
+
+Paragraph [43] (Style: Normal):
+      Assistant Professor,						   Assistant Professor & Head,
+
+Paragraph [44] (Style: Normal):
+      Department of CSE – Data Science		 Department of CSE – Data Science 	
+
+Paragraph [45] (Style: Normal):
+
+
+Paragraph [46] (Style: Normal):
+
+
+Paragraph [47] (Style: Normal):
+
+
+Paragraph [48] (Style: Normal):
+ACKNOWLEDGEMENT
+
+Paragraph [49] (Style: Normal):
+
+
+Paragraph [50] (Style: Normal):
+
+
+Paragraph [51] (Style: Normal):
+I sincerely thank the Management of Madanapalle Institute of Technology & Science for providing excellent infrastructure and lab facilities that helped me complete this Internship.
+
+Paragraph [52] (Style: Normal):
+I sincerely thank Dr. P. Ramanathan, Principal, for guiding and providing facilities for completing our Internship at Madanapalle Institute of Technology & Science, Madanapalle.
+
+Paragraph [53] (Style: Normal):
+I express our gratitude to Dr. S. Kusuma, Assistant Professor and Head,           Department of CSE(Data Science) for her continuous support in making necessary arrangements for the successful completion of the Internship.
+
+Paragraph [54] (Style: Normal):
+I express our sincere thanks to the Internship Coordinator, Mr. N. Bhargav Krishna, Assistant Professor, Department of CSE (Data Science) for his tremendous support for the successful completion of Internship.
+
+Paragraph [55] (Style: Normal):
+I also wish to place on record my gratefulness to other Faculty of CSE(Data Science) Department and our friends and our parents for their help and cooperation during our project work.
+
+Paragraph [56] (Style: Normal):
+
+
+Paragraph [57] (Style: Normal):
+
+
+Paragraph [58] (Style: Normal):
+
+
+Paragraph [59] (Style: Normal):
+
+
+Paragraph [60] (Style: Normal):
+
+
+Paragraph [61] (Style: Normal):
+
+
+Paragraph [62] (Style: Normal):
+
+
+Paragraph [63] (Style: Normal):
+
+
+Paragraph [64] (Style: Normal):
+
+
+Paragraph [65] (Style: Normal):
+
+
+Paragraph [66] (Style: Normal):
+
+
+Paragraph [67] (Style: Normal):
+
+
+Paragraph [68] (Style: Normal):
+
+
+Paragraph [69] (Style: Normal):
+
+
+Paragraph [70] (Style: Normal):
+
+
+Paragraph [71] (Style: Normal):
+DECLARATION
+
+Paragraph [72] (Style: Normal):
+
+
+Paragraph [73] (Style: Normal):
+I hereby declare that the results embodied in this internship "<<Title>>" by me under the guidance of <<mentor name>>, in partial fulfillment of the award of Bachelor of Technology in Computer Science and Engineering (Data Science) from Jawaharlal Nehru Technological University Anantapur, Ananthapuramu.
+
+Paragraph [74] (Style: Normal):
+
+
+Paragraph [75] (Style: Normal):
+
+
+Paragraph [76] (Style: Normal):
+
+
+Paragraph [77] (Style: Normal):
+Place: Madanapalle				Name    :
+
+Paragraph [78] (Style: Normal):
+Date:						Roll No.:
+
+Paragraph [79] (Style: Normal):
+						Department of CSE(DS)
+
+Paragraph [80] (Style: Normal):
+						Madanapalle Institute of Technology & Science 						Madanapalle.
+
+Paragraph [81] (Style: Normal):
+
+
+Paragraph [82] (Style: Normal):
+
+
+Paragraph [83] (Style: Normal):
+
+
+Paragraph [84] (Style: Normal):
+  
+
+Paragraph [85] (Style: Normal):
+
+
+Paragraph [86] (Style: Normal):
+
+
+Paragraph [87] (Style: Normal):
+
+
+Paragraph [88] (Style: Normal):
+
+
+Paragraph [89] (Style: Normal):
+						 	
+
+Paragraph [90] (Style: Normal):
+
+
+Paragraph [91] (Style: Normal):
+
+
+Paragraph [92] (Style: Normal):
+
+
+Paragraph [93] (Style: Normal):
+
+
+Paragraph [94] (Style: Normal):
+ABSTRACT
+
+Paragraph [95] (Style: Normal):
+[Entire body of the text should be Times New Roman font with 12 pt size, and alignment should be “justify”]
+
+Paragraph [96] (Style: Normal):
+Machine Learning is one of the emerging fields of Artificial Intelligence and it has many applications. It is a tool that uses data and Artificial Intelligence in its areas of application. The main idea behind the development of machine learning algorithms is to create a model that understands and analyzes the given data and helps in prediction. Machine learning methods can be applied to various domains. 
+
+Paragraph [97] (Style: Normal):
+With the increase in growth of technology, stress and anxiety in an individual are also increasing. Stress is invisible and it’s like a slow poison. Stress, tension, and anxiety are the features that could compromise the psychological wellness of individuals. These factors could lead an individual to take their own lives. Therefore, it is important for any person to manage stress, to live a healthy and a balanced life. Many organizations including our government are trying to find the people under stress and get them treated. This can be achieved if there is a machine that can detect stress by understanding texts from posts. The main objective of this project is to create a stress detection machine. The rise of social media is changing people’s life. Now-a-days, with the growing popularity of social media, people are sharing their activities, moods and interactions through the social media posts. If we know whether the person is under stress or not, then we can treat them accordingly. Because, there might be some words that can trigger some sort of anxiety in the people under stress. The main objective of this project is to identify such people through their posts or blogs. The machine reads the posts and detects whether the person is under stress or not. 
+
+Paragraph [98] (Style: Normal):
+In the internship I have done on Machine Learning, I did a project on Stress detection. The goal of the project was to create a model to input text from the user and return whether the person is under stress or not. In order to analyze the human language, recognition is not enough so we use natural language processing. For example, if we write “I’m happy” in the input box, since the state you are expressing indicates that you are not under stress then the model should return ‘No stress’. And if the input given is “I need some help”, then the output should be ‘Stress’.
+
+Paragraph [99] (Style: Normal):
+
+
+Paragraph [100] (Style: Normal):
+Keywords: Artificial intelligence, Natural Language Processing 
+
+Paragraph [101] (Style: Normal):
+
+
+Paragraph [102] (Style: Normal):
+
+
+Paragraph [103] (Style: Normal):
+ 
+
+Paragraph [104] (Style: Heading 1):
+CONTENTS
+
+Paragraph [105] (Style: Normal):
+     CHAPTER                                                                                                                       Page No.
+
+Paragraph [106] (Style: Normal):
+1.  INTRODUCTION……………………………………………………………………. [#]
+
+Paragraph [107] (Style: Normal):
+1.1.  Problem Statement             							     [#] 
+
+Paragraph [108] (Style: Normal):
+1.2.  Objectives                 								     [#] 
+
+Paragraph [109] (Style: Normal):
+1.3.  Domain Technology             						                 [#]   
+
+Paragraph [110] (Style: Normal):
+1.4.  Industry Vertical                							     [#] 
+
+Paragraph [111] (Style: Normal):
+1.5.  Data                									     [#] 
+
+Paragraph [112] (Style: Normal):
+1.6.  Purpose                								     [#]
+
+Paragraph [113] (Style: Normal):
+1.7.  Methods                								     [#]
+
+Paragraph [114] (Style: Normal):
+      2.  HARDWARE AND SOFTWARE.………...…………………………………….       [#] 
+
+Paragraph [115] (Style: Normal):
+2.1.  Platform Used        					 	                             [#] 
+
+Paragraph [116] (Style: Normal):
+2.2.  Hardware Requirements								     [#] 
+
+Paragraph [117] (Style: Normal):
+2.3   Software Requirements								     [#]
+
+Paragraph [118] (Style: Normal):
+      3.  PROJECT ANALYSIS……………….….…………………………………….…….  [#] 
+
+Paragraph [119] (Style: Normal):
+3.1.  Architecture Diagram              							     [#] 
+
+Paragraph [120] (Style: Normal):
+3.2.  Algorithm / Techniques           							     [#]
+
+Paragraph [121] (Style: Normal):
+3.2.1   Algorithm    
+
+Paragraph [122] (Style: Normal):
+	3.3.   Implementation             								     [#] 
+
+Paragraph [123] (Style: Normal):
+3.4.  Results                  								     [#]
+
+Paragraph [124] (Style: Normal):
+
+
+Paragraph [125] (Style: Normal):
+4. CONCLUSION………………..………………………………………….……….…….  [#]         5. APPENDICES …………..………………………………………………………….…….  [#]     
+
+Paragraph [126] (Style: Normal):
+A- SOURCE CODE              	 							   [#]   
+
+Paragraph [127] (Style: Normal):
+B -SCREEN SHOTS                				     		      [#] 
+
+Paragraph [128] (Style: Normal):
+     6. REFERENCES 
+
+Paragraph [129] (Style: Normal):
+  
+
+Paragraph [130] (Style: Normal):
+
+
+Paragraph [131] (Style: Normal):
+
+
+Paragraph [132] (Style: Normal):
+
+
+Paragraph [133] (Style: Normal):
+
+
+Paragraph [134] (Style: Normal):
+
+
+Paragraph [135] (Style: Normal):
+
+
+Paragraph [136] (Style: Normal):
+
+
+Paragraph [137] (Style: Normal):
+
+
+Paragraph [138] (Style: Normal):
+
+
+Paragraph [139] (Style: Normal):
+
+
+Paragraph [140] (Style: Normal):
+
+
+Paragraph [141] (Style: Normal):
+
+
+Paragraph [142] (Style: Normal):
+CHAPTER-1                                                                            INTRODUCTION
+
+Paragraph [143] (Style: Normal):
+PROBLEM STATEMENT:
+
+Paragraph [144] (Style: Normal):
+With the growing demand for scalable computing resources, organizations increasingly rely on cloud bursting — a hybrid cloud strategy that allows applications to dynamically extend workloads from private to public clouds during peak demand. However, traditional cloud bursting mechanisms face significant challenges in predicting workload surges, optimizing resource allocation, and reducing latency and cost. Existing rule-based or reactive scaling methods often result in over-provisioning, underutilization, or service disruption.
+
+Paragraph [145] (Style: Normal):
+Leveraging deep learning-based predictive and adaptive models can enable intelligent, proactive cloud bursting by learning workload patterns, forecasting resource needs, and optimizing burst decisions. However, integrating these models efficiently while maintaining real-time responsiveness, data security, and cost-effectiveness remains an open research challenge.
+
+Paragraph [146] (Style: Normal):
+                           
+
+Paragraph [147] (Style: Normal):
+
+
+Paragraph [148] (Style: Normal):
+
+
+Paragraph [149] (Style: Normal):
+
+
+Paragraph [150] (Style: Normal):
+
+
+Paragraph [151] (Style: Normal):
+
+
+Paragraph [152] (Style: Normal):
+
+
+Paragraph [153] (Style: Normal):
+
+
+Paragraph [154] (Style: Normal):
+
+
+Paragraph [155] (Style: Normal):
+
+
+Paragraph [156] (Style: Normal):
+
+
+Paragraph [157] (Style: Normal):
+
+
+Paragraph [158] (Style: Normal):
+
+
+Paragraph [159] (Style: Normal):
+
+
+Paragraph [160] (Style: Normal):
+
+
+Paragraph [161] (Style: Normal):
+
+
+Paragraph [162] (Style: Normal):
+
+
+Paragraph [163] (Style: Normal):
+
+
+Paragraph [164] (Style: Normal):
+
+
+Paragraph [165] (Style: Normal):
+
+
+Paragraph [166] (Style: Normal):
+
+
+Paragraph [167] (Style: Normal):
+
+
+Paragraph [168] (Style: Normal):
+
+
+Paragraph [169] (Style: Normal):
+1.2 OBJECTIVES
+
+Paragraph [170] (Style: Normal):
+Cloud bursting operates on the principle of elastic scalability in hybrid cloud computing, where a private cloud handles baseline workloads, and excess demand is seamlessly shifted to a public cloud. Deep learning techniques such as Long Short-Term Memory (LSTM) networks, Reinforcement Learning (RL), and Deep Neural Networks (DNNs) can analyze historical workload data to predict future demand and automate resource provisioning. By embedding these models into the cloud management layer, systems can make data-driven bursting decisions that improve efficiency, reduce costs, and enhance overall system performance. The objectives of the proposed model are 
+
+Paragraph [171] (Style: Normal):
+To design and develop a deep learning-based predictive model that accurately forecasts workload demand patterns in hybrid cloud environments.
+
+Paragraph [172] (Style: Normal):
+To implement an intelligent cloud bursting framework that autonomously decides when and how to burst workloads between private and public clouds based on real-time metrics and predictions.
+
+Paragraph [173] (Style: Normal):
+To optimize resource allocation and cost efficiency by minimizing idle resources and avoiding over-provisioning using reinforcement learning or optimization-based deep models.
+
+Paragraph [174] (Style: Normal):
+To ensure performance reliability and low latency during bursting operations through adaptive load balancing and real-time monitoring mechanisms.
+
+Paragraph [175] (Style: Normal):
+
+
+Paragraph [176] (Style: Normal):
+
+
+Paragraph [177] (Style: Normal):
+
+
+Paragraph [178] (Style: Normal):
+Fig. 1.1 Machine Learning [All the figures should have number and name and it should be mentioned below the figure]
+
+Paragraph [179] (Style: Normal):
+
+
+Paragraph [180] (Style: Normal):
+Table 1: Table Name 
+
+Paragraph [181] (Style: Normal):
+[All the tables should have number and name and it should be mentioned above the table]
+
+Paragraph [182] (Style: Normal):
+
+
+Paragraph [183] (Style: Normal):
+References (Follow this format and include minimum 10 to 12 references. It should be journal only)
+
+Paragraph [184] (Style: Normal):
+
+
+Paragraph [185] (Style: Normal):
+[1]	Edmonds, J. and Karp, R.M., 1972. Theoretical improvements in algorithmic efficiency for network flow problems. Journal of the ACM (JACM), 19(2), pp.248-264.
+
+Paragraph [186] (Style: Normal):
+[2]	Ray, S., 2019, February. A quick review of machine learning algorithms. In 2019 International conference on machine learning, big data, cloud and parallel computing (COMITCon) (pp. 35-39). IEEE.
+
+Paragraph [187] (Style: Normal):
+
+

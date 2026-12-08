@@ -1,0 +1,95 @@
+=== PARAGRAPHS ===
+[0] Style: Normal | Text: Internship Report
+[1] Style: Normal | Text: on
+[2] Style: Normal | Text: TITLE
+[3] Style: Normal | Text: JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY ANANTAPUR
+[5] Style: Normal | Text: In Partial Fulfillment of the Requirements for the Award of the degree of
+[7] Style: Normal | Text: BACHELOR OF TECHNOLOGY
+[8] Style: Normal | Text: In
+[9] Style: Normal | Text: COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)
+[10] Style: Normal | Text: Submitted By
+[11] Style: Normal | Text: Student name	-	(Roll no)
+[17] Style: Normal | Text: MADANAPALLE INSTITUTE OF TECHNOLOGY &         SCIENCE
+[18] Style: Normal | Text: (UGC – AUTONOMOUS)
+[19] Style: Normal | Text: (Affiliated to JNTUA)
+[20] Style: Normal | Text: (Accredited by NBA, Approved by AICTE, New Delhi)
+[21] Style: Normal | Text:      AN ISO 21001:2018 Certified Institution
+[22] Style: Normal | Text: P. B. No: 14, Angallu, Madanapalle – 517325
+[23] Style: Normal | Text: 2026 - 2027
+[25] Style: Normal | Text: 2009-2013
+[28] Style: Normal | Text: DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING
+[29] Style: Normal | Text:  (DATA SCIENCE)
+[31] Style: Normal | Text: BONAFIDE CERTIFICATE
+[33] Style: Normal | Text:         This is to certify that the internship work entitled “Project Name” is a bonafide work 
+[34] Style: Normal | Text:         carried out by
+[36] Style: Normal | Text: Student name			   -	   (Roll no )
+[38] Style: Normal | Text: Submitted in partial fulfillment of the requirements for the award of degree Bachelor of Technology in the stream of Com
+[41] Style: Normal | Text:       Internship Coordinator					   Head of the Department
+[42] Style: Normal | Text:       Mr. N. Bhargav Krishna,						   Dr. S. Kusuma,
+[43] Style: Normal | Text:       Assistant Professor,						   Assistant Professor & Head,
+[44] Style: Normal | Text:       Department of CSE – Data Science		 Department of CSE – Data Science 	
+[48] Style: Normal | Text: ACKNOWLEDGEMENT
+[51] Style: Normal | Text: I sincerely thank the Management of Madanapalle Institute of Technology & Science for providing excellent infrastructure
+[52] Style: Normal | Text: I sincerely thank Dr. P. Ramanathan, Principal, for guiding and providing facilities for completing our Internship at Ma
+[53] Style: Normal | Text: I express our gratitude to Dr. S. Kusuma, Assistant Professor and Head,           Department of CSE(Data Science) for he
+[54] Style: Normal | Text: I express our sincere thanks to the Internship Coordinator, Mr. N. Bhargav Krishna, Assistant Professor, Department of C
+[55] Style: Normal | Text: I also wish to place on record my gratefulness to other Faculty of CSE(Data Science) Department and our friends and our 
+[71] Style: Normal | Text: DECLARATION
+[73] Style: Normal | Text: I hereby declare that the results embodied in this internship "<<Title>>" by me under the guidance of <<mentor name>>, i
+[77] Style: Normal | Text: Place: Madanapalle				Name    :
+[78] Style: Normal | Text: Date:						Roll No.:
+[79] Style: Normal | Text: 						Department of CSE(DS)
+[80] Style: Normal | Text: 						Madanapalle Institute of Technology & Science 						Madanapalle.
+[94] Style: Normal | Text: ABSTRACT
+[95] Style: Normal | Text: [Entire body of the text should be Times New Roman font with 12 pt size, and alignment should be “justify”]
+[96] Style: Normal | Text: Machine Learning is one of the emerging fields of Artificial Intelligence and it has many applications. It is a tool tha
+[97] Style: Normal | Text: With the increase in growth of technology, stress and anxiety in an individual are also increasing. Stress is invisible 
+[98] Style: Normal | Text: In the internship I have done on Machine Learning, I did a project on Stress detection. The goal of the project was to c
+[100] Style: Normal | Text: Keywords: Artificial intelligence, Natural Language Processing 
+[104] Style: Heading 1 | Text: CONTENTS
+[105] Style: Normal | Text:      CHAPTER                                                                                                            
+[106] Style: Normal | Text: 1.  INTRODUCTION……………………………………………………………………. [#]
+[107] Style: Normal | Text: 1.1.  Problem Statement             							     [#] 
+[108] Style: Normal | Text: 1.2.  Objectives                 								     [#] 
+[109] Style: Normal | Text: 1.3.  Domain Technology             						                 [#]   
+[110] Style: Normal | Text: 1.4.  Industry Vertical                							     [#] 
+[111] Style: Normal | Text: 1.5.  Data                									     [#] 
+[112] Style: Normal | Text: 1.6.  Purpose                								     [#]
+[113] Style: Normal | Text: 1.7.  Methods                								     [#]
+[114] Style: Normal | Text:       2.  HARDWARE AND SOFTWARE.………...…………………………………….       [#] 
+[115] Style: Normal | Text: 2.1.  Platform Used        					 	                             [#] 
+[116] Style: Normal | Text: 2.2.  Hardware Requirements								     [#] 
+[117] Style: Normal | Text: 2.3   Software Requirements								     [#]
+[118] Style: Normal | Text:       3.  PROJECT ANALYSIS……………….….…………………………………….…….  [#] 
+[119] Style: Normal | Text: 3.1.  Architecture Diagram              							     [#] 
+[120] Style: Normal | Text: 3.2.  Algorithm / Techniques           							     [#]
+[121] Style: Normal | Text: 3.2.1   Algorithm    
+[122] Style: Normal | Text: 	3.3.   Implementation             								     [#] 
+[123] Style: Normal | Text: 3.4.  Results                  								     [#]
+[125] Style: Normal | Text: 4. CONCLUSION………………..………………………………………….……….…….  [#]         5. APPENDICES …………..………………………………………………………….…….  [#]     
+[126] Style: Normal | Text: A- SOURCE CODE              	 							   [#]   
+[127] Style: Normal | Text: B -SCREEN SHOTS                				     		      [#] 
+[128] Style: Normal | Text:      6. REFERENCES 
+[142] Style: Normal | Text: CHAPTER-1                                                                            INTRODUCTION
+[143] Style: Normal | Text: PROBLEM STATEMENT:
+[144] Style: Normal | Text: With the growing demand for scalable computing resources, organizations increasingly rely on cloud bursting — a hybrid c
+[145] Style: Normal | Text: Leveraging deep learning-based predictive and adaptive models can enable intelligent, proactive cloud bursting by learni
+[169] Style: Normal | Text: 1.2 OBJECTIVES
+[170] Style: Normal | Text: Cloud bursting operates on the principle of elastic scalability in hybrid cloud computing, where a private cloud handles
+[171] Style: Normal | Text: To design and develop a deep learning-based predictive model that accurately forecasts workload demand patterns in hybri
+[172] Style: Normal | Text: To implement an intelligent cloud bursting framework that autonomously decides when and how to burst workloads between p
+[173] Style: Normal | Text: To optimize resource allocation and cost efficiency by minimizing idle resources and avoiding over-provisioning using re
+[174] Style: Normal | Text: To ensure performance reliability and low latency during bursting operations through adaptive load balancing and real-ti
+[178] Style: Normal | Text: Fig. 1.1 Machine Learning [All the figures should have number and name and it should be mentioned below the figure]
+[180] Style: Normal | Text: Table 1: Table Name 
+[181] Style: Normal | Text: [All the tables should have number and name and it should be mentioned above the table]
+[183] Style: Normal | Text: References (Follow this format and include minimum 10 to 12 references. It should be journal only)
+[185] Style: Normal | Text: [1]	Edmonds, J. and Karp, R.M., 1972. Theoretical improvements in algorithmic efficiency for network flow problems. Jour
+[186] Style: Normal | Text: [2]	Ray, S., 2019, February. A quick review of machine learning algorithms. In 2019 International conference on machine 
+
+=== TABLES ===
+Table 0:
+  Row 0: ['', '', '']
+  Row 1: ['', '', '']
+  Row 2: ['', '', '']
+  Row 3: ['', '', '']
