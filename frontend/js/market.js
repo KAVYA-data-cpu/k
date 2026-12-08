@@ -196,11 +196,14 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-     const { valid, values } = Validate.form(form, {
-  commodity: { required: true, label: 'Commodity' },
-  district: { required: true, label: 'District' },
-});
-if (!valid) return;
+      const { valid, values } = Validate.form(form, {
+        commodity: { required: true, label: 'Commodity' },
+      });
+      if (!valid) return;
+      if (!String(values.district || '').trim() && !String(values.state || '').trim()) {
+        Toast.warn('Enter a District / City or State.');
+        return;
+      }
 
       // Backend's MarketRequest schema expects "crop_name" and "city" —
       // the other fields are kept only for any legacy/local use, not sent as canon.

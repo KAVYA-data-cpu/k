@@ -70,12 +70,28 @@ def save_history_snapshot(records):
     logger.info("Saved history snapshot: %s", history_file)
 
 
-def load_latest():
-    """Reads today's latest saved data. Returns [] if not available yet."""
-    if not os.path.exists(DATA_FILE):
+_CACHE: dict[str, tuple[float, list]] = {}
+
+
+def _load_json_cached(path: str) -> list:
+    if not os.path.exists(path):
         return []
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        mtime = os.path.getmtime(path)
+        cached = _CACHE.get(path)
+        if cached and cached[0] == mtime:
+            return cached[1]
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        _CACHE[path] = (mtime, data)
+        return data
+    except Exception:
+        return []
+
+
+def load_latest():
+    """Reads today's latest saved data with mtime caching. Returns [] if not available yet."""
+    return _load_json_cached(DATA_FILE)
 
 
 def load_history_dates():
@@ -88,9 +104,6 @@ def load_history_dates():
 
 
 def load_history_for_date(date_str):
-    """Reads one specific day's saved data. Returns [] if that day wasn't saved."""
+    """Reads one specific day's saved data with mtime caching."""
     history_file = os.path.join(HISTORY_FOLDER, f"{date_str}.json")
-    if not os.path.exists(history_file):
-        return []
-    with open(history_file, "r", encoding="utf-8") as f:
-        return json.load(f)
+    return _load_json_cached(history_file)

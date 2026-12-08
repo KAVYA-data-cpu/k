@@ -27,7 +27,7 @@
     const panel = $('#diseaseResult');
     UI.ready(panel);
     const name = pick(data, ['disease', 'disease_name', 'prediction', 'class', 'label', 'result'], 'Unknown');
-    let confidence = pick(data, ['confidence', 'probability', 'score', 'accuracy']);
+    let confidence = pick(data, ['confidence', 'confidence_percent', 'probability', 'score', 'accuracy']);
     if (confidence !== undefined) { confidence = Number(confidence); if (confidence <= 1) confidence *= 100; }
 
     const symptoms = pick(data, ['symptoms', 'symptom', 'signs']);

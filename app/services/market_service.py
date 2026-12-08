@@ -27,7 +27,11 @@ def get_market_prices(crop_name, city):
     matches = [
         r for r in records
         if text_matches(crop_name, r.get("commodity", ""))
-        and (text_matches(city, r.get("district", "")) or text_matches(city, r.get("market", "")))
+        and (
+            text_matches(city, r.get("district", ""))
+            or text_matches(city, r.get("market", ""))
+            or text_matches(city, r.get("state", ""))
+        )
     ]
 
     if matches:
@@ -35,7 +39,9 @@ def get_market_prices(crop_name, city):
 
     crop_exists_anywhere = any(text_matches(crop_name, r.get("commodity", "")) for r in records)
     place_exists = any(
-        text_matches(city, r.get("district", "")) or text_matches(city, r.get("market", ""))
+        text_matches(city, r.get("district", ""))
+        or text_matches(city, r.get("market", ""))
+        or text_matches(city, r.get("state", ""))
         for r in records
     )
 
@@ -63,7 +69,11 @@ def get_nearby_market_prices(crop_name, city):
 
     state = None
     for r in records:
-        if text_matches(city, r.get("district", "")) or text_matches(city, r.get("market", "")):
+        if (
+            text_matches(city, r.get("district", ""))
+            or text_matches(city, r.get("market", ""))
+            or text_matches(city, r.get("state", ""))
+        ):
             state = r.get("state")
             break
 
@@ -116,7 +126,11 @@ def get_historical_prices(crop_name, city, days=7):
         day_matches = [
             r for r in day_records
             if text_matches(crop_name, r.get("commodity", ""))
-            and (text_matches(city, r.get("district", "")) or text_matches(city, r.get("market", "")))
+            and (
+                text_matches(city, r.get("district", ""))
+                or text_matches(city, r.get("market", ""))
+                or text_matches(city, r.get("state", ""))
+            )
         ]
 
         if day_matches:

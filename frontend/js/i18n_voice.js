@@ -474,7 +474,7 @@
   const SaaVoiceAgent = {
     PENDING_KEY: 'saa.voice.pending',
     AUTOREAD_KEY: 'saa.voice.autoRead',
-    SILENCE_GAP_MS: 2800,
+    SILENCE_GAP_MS: 1300,
     INITIAL_WAIT_MS: 12000,
     listening: false,
     recognition: null,
@@ -662,7 +662,7 @@
             <div class="voice-gap-wrap hidden" id="voiceGapWrap">
               <div class="voice-gap-meta">
                 <span>Pause detection</span>
-                <span id="voiceGapSeconds">2.8s</span>
+                <span id="voiceGapSeconds">1.3s</span>
               </div>
               <div class="voice-gap-track"><div class="voice-gap-fill" id="voiceGapFill"></div></div>
             </div>
@@ -874,7 +874,7 @@
               this.listening = true;
               this.setHudStatus(
                 this._hasSpoken
-                  ? `Listening (${SaaI18n.getLangLabel()})… continue speaking, auto-runs after 2.8s pause.`
+                  ? `Listening (${SaaI18n.getLangLabel()})… continue speaking, auto-runs after 1.3s pause.`
                   : `Listening (${SaaI18n.getLangLabel()})… speak all your details now!`,
                 true
               );
@@ -895,7 +895,7 @@
                 this._hasSpoken = true;
                 clearTimeout(this._initialTimer);
                 this.showTranscript(combined);
-                this.setHudStatus('Capturing details… keep talking, auto-runs after 2.8s pause.', true);
+                this.setHudStatus('Capturing details… keep talking, auto-runs after 1.3s pause.', true);
                 this._resetSilenceGapTimer(() => this._finishListeningAndExecute());
               }
             };
@@ -988,7 +988,7 @@
         this.listening = true;
         this.setHudStatus(`Recording (${SaaI18n.getLangLabel()})… speak all details, auto-runs after pause.`, true);
 
-        // Web Audio API VAD: wait for user to start speaking, then auto-stop after 2.8s silence gap
+        // Web Audio API VAD: wait for user to start speaking, then auto-stop after 1.3s silence gap
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           const ctx = new AudioCtx();
@@ -1043,7 +1043,7 @@
     },
 
     /** Reusable continuous + silence-gap speech capture for page mic buttons (chatbot / voice page). */
-    captureSpeechWithGap({ lang, gapMs = 2500, onStart, onPartial, onFinal, onError, onEnd } = {}) {
+    captureSpeechWithGap({ lang, gapMs = 1300, onStart, onPartial, onFinal, onError, onEnd } = {}) {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) return null;
 

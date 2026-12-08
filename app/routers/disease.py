@@ -28,4 +28,4 @@ def detect_disease(
     result = diagnose_leaf_image(save_path)
     if user:
         auth_service.save_disease_log(user["id"], safe_name, result)
-    return translate_dict(result, lang, fields=["disease", "treatment"])
+    return translate_dict(result, lang, fields=["disease", "symptoms", "treatment", "prevention", "medicine"])

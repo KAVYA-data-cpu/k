@@ -106,17 +106,19 @@ def get_chat_response(messages: list[dict]) -> str:
     try:
         client = _get_client()
         if client:
-            for model_name in ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"]:
+            for model_name in ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]:
                 try:
                     response = client.chat.completions.create(
                         model=model_name,
                         messages=messages,
-                        max_tokens=550,
+                        max_tokens=750,
                     )
-                    content = response.choices[0].message.content
-                    if content and content.strip():
+                    content = response.choices[0].message.content or ""
+                    content = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL).strip()
+                    if content:
                         return content
-                except Exception:
+                except Exception as e:
+                    print(f"Groq model {model_name} error: {e}")
                     continue
     except Exception as e:
         print(f"Groq LLM error: {e}")

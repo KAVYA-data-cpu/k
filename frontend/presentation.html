@@ -869,7 +869,7 @@
                         <ul class="glist">
                           <li><span class="g-arrow">›</span><span><strong>Separate Login:</strong> Private registration isolates predictions, soil reports &amp; leaf scans by user ID.</span></li>
                           <li><span class="g-arrow">›</span><span><strong>133 Languages + gTTS:</strong> Batched translation with non-destructive DOM switching &amp; regional audio.</span></li>
-                          <li><span class="g-arrow">›</span><span><strong>Voice Auto-Control:</strong> Waits across natural pauses, then auto-submits after a 2.8s silence gap.</span></li>
+                          <li><span class="g-arrow">›</span><span><strong>Voice Auto-Control:</strong> Waits across natural pauses, then auto-submits after a 1.3s silence gap.</span></li>
                         </ul>
                       </div>
                     </div>
@@ -1180,7 +1180,7 @@
                 </section>
 
                 <!-- SLIDE 10: 133 LANGUAGES & SPEECH -->
-                <section class="slide" data-bg="canopy" data-title="133-Language Translation &amp; Speech" data-note="SAA translates UI elements and dynamic outputs cleanly into 133 languages using single-request batching, non-destructive WeakMap snapshots, and dual Web Speech plus gTTS audio synthesis.">
+                <section class="slide" data-bg="canopy" data-title="133-Language Localization &amp; Speech" data-note="SAA translates UI elements and dynamic outputs cleanly into 133 languages using single-request batching, non-destructive WeakMap snapshots, and dual Web Speech plus gTTS audio synthesis.">
                   <div class="s-watermark">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="#7ed957"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66L7 19.3C9 20 12 20 15 18c4-2.6 5-8 6-13-1 1-3 2-4 3z"/></svg>
                     <span>SAA</span>
@@ -1219,20 +1219,20 @@
                 </section>
 
                 <!-- SLIDE 11: VOICEOVER AUTO-CONTROL -->
-                <section class="slide" data-bg="soil" data-title="Voiceover Auto-Control (2.8s Wait)" data-note="Farmers tap voiceover once and speak complete soil or crop instructions across breathing pauses. After a 2.8-second silence gap, SAA routes, fills fields, submits predictions, and speaks the result.">
+                <section class="slide" data-bg="soil" data-title="Voiceover Auto-Control (1.3s Wait)" data-note="Farmers tap voiceover once and speak complete soil or crop instructions across breathing pauses. After a 1.3-second silence gap, SAA routes, fills fields, submits predictions, and speaks the result.">
                   <div class="s-watermark">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="#7ed957"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66L7 19.3C9 20 12 20 15 18c4-2.6 5-8 6-13-1 1-3 2-4 3z"/></svg>
                     <span>SAA</span>
                   </div>
                   <div class="s-header">
-                    <h2 class="s-title">Continuous Voiceover Auto-Control (2.8s Pause Wait)</h2>
+                    <h2 class="s-title">Continuous Voiceover Auto-Control (1.3s Pause Wait)</h2>
                     <div class="s-subtitle">Patient multi-clause speech capture → intent routing → form auto-fill → spoken output</div>
                   </div>
                   <div class="s-body">
                     <div class="flow-5">
                       <div class="flow-step"><div class="circle-badge">P1</div><h4>One-Tap Mic</h4><p>Continuous Web Speech + Web Audio VAD listening.</p></div>
                       <div class="flow-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-                      <div class="flow-step"><div class="circle-badge">P2</div><h4>2.8s Pause Wait</h4><p>Waits patiently across pauses until speaking finishes.</p></div>
+                      <div class="flow-step"><div class="circle-badge">P2</div><h4>1.3s Pause Wait</h4><p>Waits patiently across pauses until speaking finishes.</p></div>
                       <div class="flow-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
                       <div class="flow-step"><div class="circle-badge">P3</div><h4>Intent Engine</h4><p><code>/voice/intent</code> parses route, NPK, pH, city &amp; crop.</p></div>
                       <div class="flow-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
